@@ -6,10 +6,12 @@ body { font-family: sans-serif; background:#0d1117; color:#e6edf3; margin:2rem; 
 table { border-collapse:collapse; width:100%; }
 th, td { border-bottom:1px solid #30363d; padding:6px 10px; text-align:left; }
 th { color:#58a6ff; }
+input { padding:8px; width:300px; margin-bottom:1rem; background:#161b22; color:#e6edf3; border:1px solid #30363d; }
 </style></head><body>
 <h1>Monitor the Situation</h1>
 <p>Total de vulnerabilidades explotadas (CISA KEV): <b>1808</b></p>
-<table>
+<input id="q" placeholder="Buscar CVE o fabricante...">
+<table id="tabla">
 <tr><th>Fecha</th><th>CVE</th><th>Fabricante</th><th>Vulnerabilidad</th></tr>
 <tr><td>2026-11-27</td><td>CVE-2026-120705</td><td>OSGeo</td><td>OSGeo GeoServer XML Injection Vulnerability</td></tr>
 <tr><td>2026-11-27</td><td>CVE-2026-129243</td><td>OSGeo</td><td>OSGeo GeoServer Incorrect Authorization Vulnerability</td></tr>
@@ -1820,4 +1822,13 @@ th { color:#58a6ff; }
 <tr><td>2021-11-03</td><td>CVE-2019-8394</td><td>Zoho</td><td>Zoho ManageEngine ServiceDesk Plus (SDP) File Upload Vulnerability</td></tr>
 <tr><td>2021-11-03</td><td>CVE-2020-29583</td><td>Zyxel</td><td>Zyxel Multiple Products Use of Hard-Coded Credentials Vulnerability</td></tr>
 </table>
+<script>
+document.getElementById("q").addEventListener("input", function() {
+  var t = this.value.toLowerCase();
+  document.querySelectorAll("#tabla tr").forEach(function(tr, i) {
+    if (i === 0) return;
+    tr.style.display = tr.textContent.toLowerCase().includes(t) ? "" : "none";
+  });
+});
+</script>
 </body></html>
